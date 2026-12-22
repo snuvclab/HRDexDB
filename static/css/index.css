@@ -72,8 +72,8 @@ img, video { display: block; max-width: 100%; height: auto; }
   gap: 2.66%;
   padding-block: clamp(2.5rem, 4vw, 3.75rem) clamp(3rem, 5vw, 4.5rem);
 }
-.hero h1 { font-size: clamp(1.75rem, 2.65vw, 2.19rem); font-weight: 530; line-height: 1.24; letter-spacing: -.043em; }
-.wordmark { width: min(80%, 516px); margin: 0 0 1.1rem -.55rem; }
+.hero h1 { text-align: center; font-size: clamp(1.75rem, 2.65vw, 2.19rem); font-weight: 530; line-height: 1.24; letter-spacing: -.043em; }
+.wordmark { width: min(80%, 516px); margin: 0 auto 1.1rem; }
 .authors {
   margin: 1.7rem 0 0;
   padding: 0;
@@ -353,7 +353,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #navigation.open { display: grid; }
   #navigation a { padding: .65rem 0; }
   .hero { grid-template-columns: minmax(0,1fr); text-align: center; gap: 2rem; max-width: 660px; }
-  .wordmark { margin-inline: auto; width: min(90%, 420px); }
+  .wordmark { width: min(90%, 420px); }
   .hero h1 { font-size: clamp(1.55rem, 4.4vw, 2rem); }
   .authors { margin-top: 1.25rem; }
   .actions { display: flex; justify-content: center; margin-top: 1.5rem; }
