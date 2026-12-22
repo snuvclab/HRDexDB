@@ -1,95 +1,83 @@
-$(document).ready(function() {
-    // Check for click events on the navbar burger icon
-    $(".navbar-burger").click(function() {
-      // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
-      $(".navbar-burger").toggleClass("is-active");
-      $(".navbar-menu").toggleClass("is-active");
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => toggleMenu(!navigation.classList.contains('open')));
+navigation.addEventListener('click', () => toggleMenu(false));
+document.addEventListener('click', event => {
+  if (navigation.classList.contains('open') && !menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navigation.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
 
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(video => {
+    video.autoplay = false;
+    video.pause();
+  });
+}
+
+const playback = document.querySelector('.playback');
+if (playback) {
+  const video = playback.previousElementSibling;
+  function updateButton() {
+    playback.setAttribute('aria-label', video.paused ? 'Play grasp animation' : 'Pause grasp animation');
+    playback.textContent = video.paused ? '▶' : 'Ⅱ';
+  }
+  playback.addEventListener('click', () => video.paused ? video.play() : video.pause());
+  video.addEventListener('play', updateButton);
+  video.addEventListener('pause', updateButton);
+  updateButton();
+  playback.hidden = false;
+}
+
+const copy = document.querySelector('.citation button');
+if (copy && navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector('.citation code').textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Select the citation to copy it manually';
+    }
+    setTimeout(() => { copy.textContent = 'Copy'; }, 2500);
+  });
+}
+
+const viewer = document.querySelector('dialog');
+if (viewer?.showModal) {
+  const image = viewer.querySelector('img');
+  const zoom = viewer.querySelector('.zoom');
+  const panel = viewer.querySelector('.figure-scroll');
+  function setZoom(expanded) {
+    panel.classList.toggle('expanded', expanded);
+    zoom.textContent = expanded ? 'Fit image' : 'Zoom in';
+    panel.scrollTo(0, 0);
+  }
+  function toggleZoom() {
+    setZoom(!panel.classList.contains('expanded'));
+  }
+  zoom.addEventListener('click', toggleZoom);
+  image.addEventListener('click', toggleZoom);
+  document.querySelectorAll('.enlarge').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      viewer.querySelector('a').href = link.href;
+      setZoom(false);
+      viewer.showModal();
     });
-
-    function startVideo(video) {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      video.setAttribute("webkit-playsinline", "");
-
-      var playRequest = video.play();
-      if (playRequest && typeof playRequest.catch === "function") {
-        playRequest.catch(function() {
-          video.addEventListener("canplay", function() {
-            video.play().catch(function() {});
-          }, { once: true });
-          video.load();
-        });
-      }
-    }
-
-    function playAutoplayVideos($scope) {
-      var $videos = $scope.is("video[autoplay]") ? $scope : $scope.find("video[autoplay]");
-      $videos.each(function() {
-        startVideo(this);
-      });
-    }
-
-    function keepDatasetVideosPlaying($tabs) {
-      window.setTimeout(function() {
-        playAutoplayVideos($tabs);
-      }, 0);
-    }
-
-    $(".dataset-video-tab, .dataset-video-tab-input").on("click change", function() {
-      keepDatasetVideosPlaying($(this).closest(".dataset-video-tabs"));
-    });
-
-    playAutoplayVideos($(document));
-
-    var options = {
-			slidesToScroll: 1,
-			slidesToShow: 3,
-			loop: true,
-			infinite: true,
-			autoplay: false,
-			autoplaySpeed: 3000,
-    }
-
-		// Initialize all div with carousel class
-    var carousels = bulmaCarousel.attach('.carousel', options);
-
-    // Loop on each carousel initialized
-    for(var i = 0; i < carousels.length; i++) {
-    	// Add listener to  event
-    	carousels[i].on('before:show', state => {
-    		console.log(state);
-    	});
-    }
-
-    // Access to bulmaCarousel instance of an element
-    var element = document.querySelector('#my-element');
-    if (element && element.bulmaCarousel) {
-    	// bulmaCarousel instance is available as element.bulmaCarousel
-    	element.bulmaCarousel.on('before-show', function(state) {
-    		console.log(state);
-    	});
-    }
-
-    /*var player = document.getElementById('interpolation-video');
-    player.addEventListener('loadedmetadata', function() {
-      $('#interpolation-slider').on('input', function(event) {
-        console.log(this.value, player.duration);
-        player.currentTime = player.duration / 100 * this.value;
-      })
-    }, false);*/
-    preloadInterpolationImages();
-
-    $('#interpolation-slider').on('input', function(event) {
-      setInterpolationImage(this.value);
-    });
-    setInterpolationImage(0);
-    $('#interpolation-slider').prop('max', NUM_INTERP_FRAMES - 1);
-
-    bulmaSlider.attach();
-
-})
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
