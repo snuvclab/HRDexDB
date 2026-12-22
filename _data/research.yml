@@ -28,30 +28,39 @@
       HRDexDB recording below it.
     figure: Fig. 5
 
-- id: phizero
-  name: PhiZero
+- id: card
+  name: CARD
   data: Human
-  topic: Video generation
-  summary: Generate video of a robot hand repeating a human grasp.
-  heading: Transferring a human grasp to a different hand on screen
-  affiliations: Chinese Academy of Sciences · CASIA
-  method: PhiZero adapted its motion tokenizer using only human videos from HRDexDB. The researchers replaced the
-    hand in the first frame and replayed the same motion tokens to generate video of a Sharpa hand. They used no
-    human–robot pairings for this step.
-  authors: Shang et al.
-  reference: Fig. 8b and p. 16, Human-hand Motion Transfer
-  paper: 'PhiZero: A World Model Built Around Physical Language'
-  arxiv: 2607.28624v1
-  page: 11
-  figures:
-  - image: phizero
-    size:
-    - 1990
-    - 335
-    figure: Fig. 8b
-    page: 11
-    caption: The source hand appears above its generated counterpart. These are video predictions. No physical
-      robot trials were run for this step.
+  topic: Contact prediction
+  summary: Test whether a model can distinguish a touch from a near miss.
+  heading: Testing contact prediction on a held-out dataset
+  affiliations: CMU · Amazon FAR · University of Maryland · UC Berkeley
+  method: The CARD team kept HRDexDB out of training and tested Vid-HACO on 434 egocentric videos spanning 94 objects.
+    They derived contact labels from hand and object geometry using a 10 mm threshold. Including frames before touch
+    also tested whether a model could recognize the absence of contact.
+  authors: Dai et al.
+  reference: Table 2 and Appendix B.2
+  paper: 'CARD: Contact-Anchored Retargeting for Dexterous Manipulation'
+  arxiv: 2610.36539v2
+  page: 7
+  preview:
+    alt: An HRDexDB human grasp next to its 3D hand and object annotations.
+    images:
+    - videos/paired_annotations_poster.jpg
+  chart:
+    title: Contact F1 on held-out HRDexDB · %
+    series:
+    - HACO
+    - Vid-HACO
+    rows:
+    - label: Hand vertices
+      values:
+      - '63.3'
+      - '67.2'
+    - label: Frames
+      values:
+      - '76.3'
+      - '95.3'
 
 - id: dexengine
   name: DexEngine
@@ -107,6 +116,31 @@
     caption: Each sequence shows a robot hand approaching and lifting an object in simulation, following a real
       human demonstration.
     figure: Fig. 10 · HRDexDB panel
+
+- id: phizero
+  name: PhiZero
+  data: Human
+  topic: Video generation
+  summary: Generate video of a robot hand repeating a human grasp.
+  heading: Transferring a human grasp to a different hand on screen
+  affiliations: Chinese Academy of Sciences · CASIA
+  method: PhiZero adapted its motion tokenizer using only human videos from HRDexDB. The researchers replaced the
+    hand in the first frame and replayed the same motion tokens to generate video of a Sharpa hand. They used no
+    human–robot pairings for this step.
+  authors: Shang et al.
+  reference: Fig. 8b and p. 16, Human-hand Motion Transfer
+  paper: 'PhiZero: A World Model Built Around Physical Language'
+  arxiv: 2607.28624v1
+  page: 11
+  figures:
+  - image: phizero
+    size:
+    - 1990
+    - 335
+    figure: Fig. 8b
+    page: 11
+    caption: The source hand appears above its generated counterpart. These are video predictions. No physical
+      robot trials were run for this step.
 
 - id: robotzero
   name: RobotZero
@@ -251,40 +285,6 @@
       values:
       - '43.39'
       - '65.82'
-
-- id: card
-  name: CARD
-  data: Human
-  topic: Contact prediction
-  summary: Test whether a model can distinguish a touch from a near miss.
-  heading: Testing contact prediction on a held-out dataset
-  affiliations: CMU · Amazon FAR · University of Maryland · UC Berkeley
-  method: The CARD team kept HRDexDB out of training and tested Vid-HACO on 434 egocentric videos spanning 94 objects.
-    They derived contact labels from hand and object geometry using a 10 mm threshold. Including frames before touch
-    also tested whether a model could recognize the absence of contact.
-  authors: Dai et al.
-  reference: Table 2 and Appendix B.2
-  paper: 'CARD: Contact-Anchored Retargeting for Dexterous Manipulation'
-  arxiv: 2610.36539v2
-  page: 7
-  preview:
-    alt: An HRDexDB human grasp next to its 3D hand and object annotations.
-    images:
-    - videos/paired_annotations_poster.jpg
-  chart:
-    title: Contact F1 on held-out HRDexDB · %
-    series:
-    - HACO
-    - Vid-HACO
-    rows:
-    - label: Hand vertices
-      values:
-      - '63.3'
-      - '67.2'
-    - label: Frames
-      values:
-      - '76.3'
-      - '95.3'
 
 - id: dexify
   name: Dexify
