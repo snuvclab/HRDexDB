@@ -60,11 +60,11 @@ objects:
       <img class="wordmark" src="{{ '/static/image/hrdexdb_logo.png' | relative_url }}" alt="HRDexDB" width="1888" height="588">
       {{ page.title | remove_first: "HRDexDB: " }}
     </h1>
-    <div class="authors">
+    <ul class="authors" aria-label="Authors">
       {% for author in page.authors %}
-        <span>{% if author.homepage %}<a href="{{ author.homepage }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}<sup>{{ author.affiliation | join: "," }}{% if author.equal_contributor %}*{% endif %}{% if author.corresponding_author %}†{% endif %}</sup>{% unless forloop.last %},{% endunless %}</span>
+        <li>{% if author.homepage %}<a href="{{ author.homepage }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}<sup>{{ author.affiliation | join: "," }}{% if author.equal_contributor %}*{% endif %}{% if author.corresponding_author %}†{% endif %}</sup></li>
       {% endfor %}
-    </div>
+    </ul>
     <div class="affiliations">
       {% for org in page.affiliations %}
         <a href="{{ org.url }}">
@@ -73,7 +73,7 @@ objects:
         </a>
       {% endfor %}
     </div>
-    <p class="author-note">* Equal contribution <span>† Corresponding author</span></p>
+    <p class="author-note"><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding author</span></p>
     <div class="actions">
       <a href="{{ page.data }}"><img src="{{ '/static/image/huggingface.svg' | relative_url }}" width="26" height="24" alt="">Get dataset</a>
       <a href="{{ page.dataset_visualizer | relative_url }}">Explore gallery <span aria-hidden="true">↗</span></a>
