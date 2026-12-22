@@ -126,6 +126,12 @@ sup { font-size: .67em; line-height: 0; }
 
 /* Research entry and dataset */
 .research-link { gap: 2rem; padding-block: 3.6rem; border-bottom: 1px solid var(--line); }
+.research-link > div { display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; }
+.research-icon { grid-row: span 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .research-icon { transition: transform .2s ease; }
+  .research-link:is(:hover, :focus-visible) .research-icon { transform: rotate(-5deg) scale(1.06); }
+}
 .research-link h2 { font-size: clamp(1.7rem, 2.7vw, 2.25rem); color: var(--ink); }
 .research-link p { max-width: 730px; margin-top: .65rem; font-size: 1.065rem; }
 .research-link > span { gap: 1rem; color: var(--ink); }
@@ -369,6 +375,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .study-facts { flex-direction: column; gap: .6rem; }
 }
 @media (max-width: 680px) {
+  .research-link > div { column-gap: .65rem; }
+  .research-icon { grid-row: auto; width: clamp(40px, 12vw, 56px); }
+  .research-link h2 { font-size: min(7vw, 1.7rem); }
+  .research-link p { grid-column: 1 / -1; text-wrap: balance; }
   .hero { padding-block: 2rem; }
   .affiliations { gap: 1rem; }
   .affiliations a { font-size: .875rem; }

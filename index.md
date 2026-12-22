@@ -99,6 +99,7 @@ objects:
 <div class="wrap">
   <a id="research" class="research-link" href="{{ '/research/' | relative_url }}">
     <div>
+      <img class="research-icon" src="{{ '/static/image/research-icon.svg' | relative_url }}" width="88" height="88" alt="">
       <h2>HRDexDB in research</h2>
       <p>See how researchers use HRDexDB in their work!</p>
     </div>
