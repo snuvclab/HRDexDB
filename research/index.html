@@ -7,6 +7,7 @@ studies:
   - id: rofacto
     name: RoFacto
     topic: World models
+    summary: Predict how an object will move as a robot hand grasps it.
     heading: Predicting what happens when a robot grasps an object
     affiliations: Seoul National University · RLWRLD
     question: Can a video model predict a grasp with a robot hand it has never seen?
@@ -26,6 +27,7 @@ studies:
   - id: spider
     name: SPIDER
     topic: Motion retargeting
+    summary: Turn human grasps into simulated demonstrations for four robot hands.
     heading: Turning human grasps into robot demonstrations
     affiliations: FAIR at Meta · Carnegie Mellon University
     question: How can four robot hands learn from the same human grasps?
@@ -45,6 +47,7 @@ studies:
   - id: touchjepa
     name: Touch-JEPA
     topic: Touch estimation
+    summary: Detect when a robot fingertip touches an object using video alone.
     heading: Estimating fingertip contact from video
     affiliations: University of Minnesota · University of Pennsylvania
     question: Can a model trained on human hands tell when a robot fingertip makes contact?
@@ -61,15 +64,20 @@ studies:
     page: 9
 ---
 <div class="wrap research">
-  <header>
+  <header id="studies">
     <a class="back" href="{{ '/' | relative_url }}#research">← Back to HRDexDB</a>
     <h1>{{ page.title }}</h1>
-    <p>How do you predict a grasp, teach it to a different hand, or tell when a fingertip touches an object? Three studies show how researchers use HRDexDB to answer these questions.</p>
-    <nav aria-label="Research studies">
+    <p>Explore how researchers use HRDexDB to study human and robot grasps.</p>
+    <nav class="study-grid" aria-label="Research studies">
       {% for study in page.studies %}
-        <a href="#{{ study.id }}">
-          <span class="label">0{{ forloop.index }} / {{ study.topic }}</span>
-          <span>{{ study.name }} <b aria-hidden="true">↓</b></span>
+        <a class="study-card" href="#{{ study.id }}">
+          <span class="study-preview">
+            <img src="{{ '/static/image/research/' | append: study.id | append: '.jpg' | relative_url }}" alt="">
+          </span>
+          <span class="label">{{ study.topic }}</span>
+          <strong>{{ study.name }}</strong>
+          <span class="study-summary">{{ study.summary }}</span>
+          <span class="study-meta">{{ study.authors }} <span>View study <span aria-hidden="true">→</span></span></span>
         </a>
       {% endfor %}
     </nav>
@@ -77,9 +85,10 @@ studies:
   {% for study in page.studies %}
     {% assign image = '/static/image/research/' | append: study.id | append: '.jpg' | relative_url %}
     {% capture source %}https://arxiv.org/pdf/{{ study.arxiv }}#page={{ study.page }}{% endcapture %}
-    <article id="{{ study.id }}">
+    <article id="{{ study.id }}" tabindex="-1">
+      <a class="back" href="#studies">← All studies</a>
       <span class="label">0{{ forloop.index }} / {{ study.topic }} · {{ study.name }}</span>
-      <h2>{{ study.heading }}</h2>
+      <h1>{{ study.heading }}</h1>
       <p class="credit">{{ study.affiliations }}</p>
       <figure>
         <a href="{{ image }}" class="enlarge" aria-label="Enlarge {{ study.name }} figure">
@@ -91,7 +100,7 @@ studies:
         </figcaption>
       </figure>
       <div class="findings">
-        <div><h3>{{ study.question }}</h3><p>{{ study.method }}</p></div>
+        <div><h2>{{ study.question }}</h2><p>{{ study.method }}</p></div>
         <aside><span class="label">Result</span><p>{{ study.result }}</p></aside>
       </div>
       <footer>
