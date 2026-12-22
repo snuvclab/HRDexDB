@@ -81,3 +81,19 @@ if (viewer?.showModal) {
     if (event.target === viewer) viewer.close();
   });
 }
+
+const filters = document.querySelector('.study-filters');
+if (filters) {
+  const cards = document.querySelectorAll('.study-card');
+  const buttons = filters.querySelectorAll('button');
+  filters.hidden = false;
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      const type = button.dataset.filter;
+      cards.forEach(card => {
+        card.hidden = type !== 'All' && card.dataset.type !== type;
+      });
+    });
+  });
+}

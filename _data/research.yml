@@ -1,0 +1,495 @@
+- id: rofacto
+  name: RoFacto
+  topic: World models
+  summary: Predict how an object will move as a robot hand grasps it.
+  heading: Predicting what happens when a robot grasps an object
+  affiliations: Seoul National University · RLWRLD
+  question: Can a video model predict a grasp with a robot hand it has never seen?
+  method: RoFacto combines a rendering of an xArm 6 and Inspire F1 hand in motion with the first camera frame. From
+    these inputs it predicts how the scene will change. HRDexDB provides real footage of the same motion, so researchers
+    can check whether the object moves as predicted.
+  result: Full-frame PSNR rose from <strong>21.00 to 23.01 dB</strong> after fine-tuning on 575 clips of 30 objects.
+    The team tested both models on 84 clips of 10 other objects.
+  authors: Kim et al.
+  paper: Robot-Factored World Models via Robot Rendering
+  arxiv: 2607.22535v2
+  reference: Table 5B · Appendix D
+  page: 9
+  cc_by: true
+  project: https://bjkim95.github.io/rofacto/
+  data: Robot
+  figures:
+  - image: rofacto
+    size:
+    - 2912
+    - 840
+    alt: Rendered hand motion, predicted video and real footage of a robot grasping an apple and a banana.
+    caption: Read each sequence from left to right. Compare the zero-shot prediction in the middle row with the
+      HRDexDB recording below it.
+    figure: Fig. 5
+
+- id: phizero
+  name: PhiZero
+  data: Human
+  topic: Video generation
+  summary: Generate video of a robot hand repeating a human grasp.
+  heading: Transferring a human grasp to a different hand on screen
+  affiliations: Chinese Academy of Sciences · CASIA
+  method: PhiZero adapted its motion tokenizer using only human videos from HRDexDB. The researchers replaced the
+    hand in the first frame and replayed the same motion tokens to generate video of a Sharpa hand. They used no
+    human–robot pairings for this step.
+  authors: Shang et al.
+  reference: Fig. 8b and p. 16, Human-hand Motion Transfer
+  paper: 'PhiZero: A World Model Built Around Physical Language'
+  arxiv: 2607.28624v1
+  page: 11
+  figures:
+  - image: phizero
+    size:
+    - 1990
+    - 335
+    figure: Fig. 8b
+    page: 11
+    caption: The source hand appears above its generated counterpart. These are video predictions. No physical
+      robot trials were run for this step.
+
+- id: dexengine
+  name: DexEngine
+  data: Human
+  topic: Whole-robot motion
+  summary: Turn human grasps into coordinated arm and finger movements.
+  heading: Turning human grasps into whole-robot motion
+  affiliations: POSTECH · RLWRLD
+  method: DexEngine placed HRDexDB hand and object trajectories within reach of a simulated robot arm. It then solved
+    for coordinated arm and finger motion. The team started with 436 human sequences and retained 1,564 simulated
+    clips across four robot hands after physics checks.
+  authors: Yu et al.
+  reference: Fig. S5, HRDexDB row and Table S4 on p. 21
+  paper: 'DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data'
+  arxiv: 2611.33579v1
+  page: 29
+  cc_by: true
+  figures:
+  - image: dexengine
+    size:
+    - 2495
+    - 295
+    figure: Fig. S5 · HRDexDB row
+    page: 29
+    caption: The HRDexDB row shows simulated grasps with Wuji 2, SharpA, XHand Pro and Tesollo. Several hands can
+      follow the same source demonstration.
+
+- id: spider
+  name: SPIDER
+  topic: Motion retargeting
+  summary: Turn human grasps into simulated demonstrations for four robot hands.
+  heading: Turning human grasps into robot demonstrations
+  affiliations: FAIR at Meta · Carnegie Mellon University
+  question: How can four robot hands learn from the same human grasps?
+  method: SPIDER tracked hand and object motion in 441 right-hand demonstrations across 94 HRDexDB objects. The
+    team then used physics simulation to find motions that work for Allegro, XHand, Inspire and Sharpa.
+  result: For seed 0, the team retained <strong>871 simulated trajectories</strong> across 80 HRDexDB objects. A
+    single demonstration can yield trajectories for several robot hands.
+  authors: Pan et al.
+  paper: 'SPIDER: Scalable Physics-Informed Dexterous Retargeting'
+  arxiv: 2511.09484v3
+  reference: Section 4.4 · Tables 3 and 7
+  page: 11
+  cc_by: true
+  project: https://jc-bao.github.io/spider-project/
+  data: Human
+  figures:
+  - image: spider
+    size:
+    - 1696
+    - 696
+    alt: Simulated grasps of a grey pot, banana, brass pot and apple by four robot hands.
+    caption: Each sequence shows a robot hand approaching and lifting an object in simulation, following a real
+      human demonstration.
+    figure: Fig. 10 · HRDexDB panel
+
+- id: robotzero
+  name: RobotZero
+  data: Robot
+  topic: Contact forecasting
+  summary: Predict when and where a robot hand will touch an object.
+  heading: Forecasting contact before a grasp
+  affiliations: University of Maryland, College Park
+  method: Given the first frame and a recorded robot motion, can a model predict where and when contact will occur?
+    RobotZero tested this on HRDexDB recordings of an Allegro hand and a Robotiq gripper. The team also checked
+    whether predicted videos preserved grasp outcomes on Robotiq and Inspire sequences.
+  authors: Wu et al.
+  reference: Figs. 3–4, Table 2 and Table A1
+  paper: 'RobotZero: Learning Embodiment-Agnostic Action-Contact World Modeling from Human Videos'
+  arxiv: 2612.03019v1
+  page: 7
+  cc_by: true
+  figures:
+  - image: robotzero
+    size:
+    - 1215
+    - 1745
+    figure: Fig. 4
+    page: 7
+    caption: Two hands, two contact timelines. Each panel compares reference contact with the model’s forecast.
+      The bars below show when contact occurs.
+  - image: rollouts
+    size:
+    - 1860
+    - 1120
+    figure: Fig. 3 · first two sequences
+    page: 6
+    caption: Fig. 3, first two sequences. Compare real Robotiq and Inspire videos at the top with RobotZero predictions
+      at the bottom.
+
+- id: touchjepa
+  name: Touch-JEPA
+  topic: Touch estimation
+  summary: Detect when a robot fingertip touches an object using video alone.
+  heading: Estimating fingertip contact from video
+  affiliations: University of Minnesota · University of Pennsylvania
+  question: Can a model trained on human hands tell when a robot fingertip makes contact?
+  method: Touch-JEPA learned from human videos in HRDexDB and other datasets. The team tested the predictor on real
+    Allegro and Inspire recordings without adapting it to either hand. HRDexDB’s fingertip sensors provided a reference
+    for the predictions.
+  result: The self-supervised model achieved a <strong>contact F1 score of 0.608</strong> across 89 Allegro episodes
+    covering 10,562 distinct robot frames.
+  authors: Kweon et al.
+  paper: 'Touch-JEPA: Tactile Representation Learning from Hand-Object Video with Limited Tactile Supervision'
+  arxiv: 2610.28519v1
+  reference: Tables 4, 5 and 8 · Appendix H.1
+  page: 9
+  data: Both
+  figures:
+  - image: touchjepa
+    size:
+    - 1432
+    - 824
+    alt: Five frames of an Allegro hand manipulating a blue object, with red overlays for sensor readings and two
+      model predictions.
+    caption: The top row shows sensor measurements. The middle row shows Touch-JEPA predictions and the bottom row
+      shows the HOPE baseline.
+    figure: Fig. 6
+
+- id: dexndf
+  name: DexNDF
+  data: Robot
+  topic: Grasp planning
+  summary: Learn which grasps help a simulated hand hold on to an object.
+  heading: Learning which grasps will hold
+  affiliations: Imperial College London
+  method: DexNDF learned separate grasp priors from HRDexDB for Allegro V5 and Inspire F1. The authors added each
+    prior to an existing grasp optimizer and measured how often the simulated hand held the object over 1,000 MuJoCo
+    trials per hand.
+  authors: Liu and Birdal
+  reference: Table 5 and supplementary §S3.6
+  paper: 'DexNDF: Object-Aware Geometric Dexterous Hand Priors'
+  arxiv: 2612.06306v1
+  page: 8
+  preview:
+    alt: Allegro and Inspire hands grasping a baseball and a coffee tin in HRDexDB.
+    images:
+    - image/research/allegro-baseball.png
+    - image/research/inspire-coffee-tin.png
+  chart:
+    title: Hold rate in simulation · %
+    series:
+    - Original
+    - With DexNDF
+    rows:
+    - label: Allegro · DRO-Grasp
+      values:
+      - '44.9'
+      - '51.7'
+    - label: Inspire · DRO-Grasp
+      values:
+      - '41.5'
+      - '46.1'
+    - label: Allegro · CEDex
+      values:
+      - '64.2'
+      - '67.0'
+    - label: Inspire · CEDex
+      values:
+      - '56.6'
+      - '62.2'
+
+- id: touchwam
+  name: TouchWAM
+  data: Both
+  topic: Tactile learning
+  summary: Train on robot fingertip forces and evaluate contact on human hands.
+  heading: Learning from robot fingertips and testing on human hands
+  affiliations: Harbin Institute of Technology, Shenzhen · PHANES AI
+  method: TouchWAM incorporated fingertip force signals from HRDexDB’s Allegro and Inspire F1 hands into tactile
+    pretraining. In a separate experiment, the team evaluated the TouchAnything-v2 contact estimator on held-out
+    human frames from HRDexDB.
+  authors: Zhou et al.
+  reference: Table 1 and pp. 43, 46–47
+  paper: 'TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models'
+  arxiv: 2612.09653v1
+  page: 16
+  preview:
+    alt: HRDexDB contact maps for human and robot fingers.
+    images:
+    - image/contact_visualization.png
+  chart:
+    title: Human contact estimation · %
+    series:
+    - HOPE
+    - TouchAnything-v2
+    rows:
+    - label: Full F1
+      values:
+      - '44.87'
+      - '65.36'
+    - label: Palm F1
+      values:
+      - '8.08'
+      - '18.73'
+    - label: Average precision
+      values:
+      - '43.39'
+      - '65.82'
+
+- id: card
+  name: CARD
+  data: Human
+  topic: Contact prediction
+  summary: Test whether a model can distinguish a touch from a near miss.
+  heading: Testing contact prediction on a held-out dataset
+  affiliations: CMU · Amazon FAR · University of Maryland · UC Berkeley
+  method: The CARD team kept HRDexDB out of training and tested Vid-HACO on 434 egocentric videos spanning 94 objects.
+    They derived contact labels from hand and object geometry using a 10 mm threshold. Including frames before touch
+    also tested whether a model could recognize the absence of contact.
+  authors: Dai et al.
+  reference: Table 2 and Appendix B.2
+  paper: 'CARD: Contact-Anchored Retargeting for Dexterous Manipulation'
+  arxiv: 2610.36539v2
+  page: 7
+  preview:
+    alt: An HRDexDB human grasp next to its 3D hand and object annotations.
+    images:
+    - videos/paired_annotations_poster.jpg
+  chart:
+    title: Contact F1 on held-out HRDexDB · %
+    series:
+    - HACO
+    - Vid-HACO
+    rows:
+    - label: Hand vertices
+      values:
+      - '63.3'
+      - '67.2'
+    - label: Frames
+      values:
+      - '76.3'
+      - '95.3'
+
+- id: dexify
+  name: Dexify
+  data: Both
+  topic: Motion retargeting
+  summary: Train one policy on wrist and fingertip motion from humans and robots.
+  heading: Training one retargeting policy from human and robot motion
+  affiliations: Shanghai Jiao Tong University · Shanghai AI Lab · USTC · Zhejiang University
+  method: Dexify drew training references from both sides of HRDexDB. For Allegro and Inspire it recovered wrist
+    and fingertip trajectories from joint angles using forward kinematics. These trajectories played the same role
+    as the landmarks from human hand models.
+  authors: Wang et al.
+  reference: Table 1 and p. 16
+  paper: 'Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model'
+  arxiv: 2611.41056v1
+  page: 3
+  metric:
+  - 1,119
+  - Training clips
+  - 100% 50%
+  facts:
+  - 1,119 training clips
+  - 56 objects
+  - 3.97 hours
+
+- id: sagevlad0
+  name: SageVLA-D0
+  data: Both
+  topic: Action learning
+  summary: Map human demonstrations to five different robot hand designs.
+  heading: Sharing an action representation across hand designs
+  affiliations: Shanghai AI Laboratory
+  method: SageVLA-D0 used robot actions and human demonstrations from HRDexDB in pretraining. It mapped human motion
+    to one of five robot hand profiles. When retargeting failed a quality check, the system kept the video for visual
+    prediction and discarded the action targets.
+  authors: Physical Intelligence Team
+  reference: Fig. 5 and §5.1–5.2
+  paper: 'SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation'
+  arxiv: 2612.02556v2
+  page: 8
+  metric:
+  - '5'
+  - Hand profiles
+  - 50% 0%
+  facts:
+  - 0.83% robot
+  - 0.28% human
+  - Expected sampling shares for manipulation trajectories
+
+- id: robograde
+  name: RoboGrade
+  data: Robot
+  topic: Execution quality
+  summary: Assess progress, retries and recovery after a failed grasp.
+  heading: Looking beyond whether a grasp succeeded
+  affiliations: Navasardyan et al.
+  method: RoboGrade included 179 HRDexDB episodes in a benchmark for judging robot execution from video. The benchmark
+    asks about progress, retries, adverse events and whether the robot could recover from the final state. The counts
+    use RoboGrade’s completion labels.
+  authors: Navasardyan et al.
+  reference: Appendix E, Table 8 and p. 18
+  paper: 'RoboGrade: Measuring Robotic Execution Quality Beyond Binary Success'
+  arxiv: 2611.40931v1
+  page: 22
+  metric:
+  - '179'
+  - Real episodes
+  - 0% 100%
+  facts:
+  - 102 successes
+  - 77 failures
+  - 179 real episodes
+
+- id: 4dpointforecasting
+  name: 4D point forecasting
+  data: Robot
+  topic: Trajectory prediction
+  summary: Track points on a robot hand as it moves through 3D space.
+  heading: Predicting how points move through 3D space
+  affiliations: KAIST · ETH Zürich · SNU · NYU · RLWRLD · Physics Sim Lab
+  method: In Learning the 4D World through Point Trajectory Forecasting, the authors used HRDexDB in a larger training
+    collection. They sampled points on robot CAD models and used recorded joint states and forward kinematics to
+    track those same points through time.
+  authors: Jeon et al.
+  reference: Table 8 and Appendix B.2
+  paper: Learning the 4D World through Point Trajectory Forecasting
+  arxiv: 2610.28594v2
+  page: 22
+  metric:
+  - 1,601
+  - Real samples
+  - 0% 0%
+  facts:
+  - 1,601 real samples
+  - 2 views
+  - Actions and 3D trajectories
+
+- id: rlhnd
+  name: RLHND
+  data: Human
+  topic: Hand tracking
+  summary: Use hand and object geometry to teach a tracker to recognize touch.
+  heading: Training a hand tracker to recognize contact
+  affiliations: RLWRLD · KAIST · SNU
+  method: RLHND used HRDexDB to train hand motion and contact estimation. The researchers refit hand poses under
+    joint constraints, then measured the signed distance from each hand vertex to the object mesh to derive contact
+    labels.
+  authors: Moon et al.
+  reference: pp. 17–18, Eq. 10
+  paper: 'RLHND: Video Foundation Models as Physically Grounded Hand Trackers for Robot Learning'
+  arxiv: 2610.09455v1
+  page: 18
+  metric:
+  - ≤ 5 mm
+  - Contact threshold
+  - 50% 50%
+  facts:
+  - ≤ 5 mm signed distance
+  - Geometry-derived contact
+
+- id: innata0
+  name: Innata-0
+  data: Robot
+  topic: Action learning
+  summary: Turn multi-view grasp recordings into training sequences for robot actions.
+  heading: Adding multi-hand demonstrations to action learning
+  affiliations: Beijing Academy of Artificial Intelligence
+  method: The Innata team processed 1,630 HRDexDB robot episodes for its action-learning corpus. After filtering
+    and segmentation, the team counted 1,592 training segments. Multiple camera views of the same action contribute
+    only once to the duration.
+  authors: Innata Team
+  reference: Table 10.6
+  paper: 'Innata-0: A Native Embodied World System with Model-Agent Co-Design'
+  arxiv: 2611.30254v1
+  page: 75
+  metric:
+  - 8.15 h
+  - Retained motion
+  - 0% 50%
+  facts:
+  - 9.20 h before processing
+  - 8.15 h retained
+
+- id: syndex
+  name: SynDex
+  data: Both
+  topic: Hand recognition
+  summary: Compare human and robot hand recognition in matching scenes.
+  heading: Comparing hand recognition in matched scenes
+  method: SynDex evaluated human and Inspire hand recognition in the same capture environment across 21 objects.
+    The team selected seven viewpoints and sampled every 30th frame. This setup let the researchers test how well
+    training with synthetic pairs transferred to real images.
+  authors: OpenReview
+  reference: §§4.1–4.2, Tables 1–2 and 13
+  paper: 'SynDex: Human-Robot Alignment for Dexterous Hand Recognition with Geometry-aligned Synthetic Pairs'
+  openreview: https://openreview.net/forum?id=LaQhQ7kpvS
+  metric:
+  - '21'
+  - Shared objects
+  - 100% 0%
+  facts:
+  - 13,466 robot images
+  - 4,389 human images
+  - 21 evaluation objects
+
+- id: nat
+  name: NAT
+  data: Robot
+  topic: Action tokenization
+  summary: Compress continuous robot commands into sequences of tokens.
+  heading: Compressing robot motion into action tokens
+  affiliations: Jawaid et al.
+  method: NAT included HRDexDB robot trajectories in a multi-embodiment corpus for learning a causal action tokenizer.
+    The tokenizer encodes continuous robot commands into compact tokens and reconstructs the commands across different
+    action spaces.
+  authors: Jawaid et al.
+  reference: Appendix A, Table VIII
+  paper: 'NAT: Scaling Causal Neural Action Tokenizers Across Embodiments'
+  arxiv: 2611.28873v1
+  page: 9
+  metric:
+  - Actions
+  - to tokens
+  - 100% 100%
+  facts:
+  - Continuous actions → tokens → reconstructed actions
+
+- id: codehoi
+  name: CodeHOI
+  data: Human
+  topic: Motion timing
+  summary: Estimate how long a person takes to reach for or carry an object.
+  heading: Giving generated hand motion a human pace
+  affiliations: Korea Electronics Technology Institute
+  method: CodeHOI used HRDexDB as one of five sources for fitting a timing model based on Fitts’ law. When a plan
+    leaves the duration of a reach or carry unspecified, the system estimates how long the movement should take
+    from its distance.
+  authors: Park et al.
+  reference: Timing implementation on p. 20, ref. 55
+  paper: 'CodeHOI: Code with Agents for Physically Plausible 4D Hand-Object Interaction'
+  arxiv: 2611.31976v1
+  page: 20
+  metric:
+  - Distance
+  - to duration
+  - 50% 100%
+  facts:
+  - Movement distance → estimated duration

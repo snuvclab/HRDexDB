@@ -1,0 +1,7 @@
+{% for value in include.row.values %}
+  <span class="chart-bar">
+    <span>{{ include.chart.series[forloop.index0] }}</span>
+    <span class="chart-track"><span style="width: {{ value }}%"></span></span>
+    <span>{{ value }}%</span>
+  </span>
+{% endfor %}

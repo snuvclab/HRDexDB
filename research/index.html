@@ -2,77 +2,42 @@
 layout: project_page
 permalink: /research/
 title: HRDexDB in research
-description: How RoFacto, SPIDER and Touch-JEPA use HRDexDB to predict object motion, retarget grasps and estimate fingertip contact.
-studies:
-  - id: rofacto
-    name: RoFacto
-    topic: World models
-    summary: Predict how an object will move as a robot hand grasps it.
-    heading: Predicting what happens when a robot grasps an object
-    affiliations: Seoul National University · RLWRLD
-    question: Can a video model predict a grasp with a robot hand it has never seen?
-    method: RoFacto combines a rendering of an xArm 6 and Inspire F1 hand in motion with the first camera frame. From these inputs it predicts how the scene will change. HRDexDB provides real footage of the same motion, so researchers can check whether the object moves as predicted.
-    result: Full-frame PSNR rose from <strong>21.00 to 23.01 dB</strong> after fine-tuning on 575 clips of 30 objects. The team tested both models on 84 clips of 10 other objects.
-    size: [2912, 840]
-    alt: Rendered hand motion, predicted video and real footage of a robot grasping an apple and a banana.
-    caption: Read each sequence from left to right. Compare the zero-shot prediction in the middle row with the HRDexDB recording below it.
-    authors: Kim et al.
-    paper: Robot-Factored World Models via Robot Rendering
-    arxiv: 2607.22535v2
-    reference: Table 5B · Appendix D
-    figure: Fig. 5
-    page: 9
-    cc_by: true
-    project: https://bjkim95.github.io/rofacto/
-  - id: spider
-    name: SPIDER
-    topic: Motion retargeting
-    summary: Turn human grasps into simulated demonstrations for four robot hands.
-    heading: Turning human grasps into robot demonstrations
-    affiliations: FAIR at Meta · Carnegie Mellon University
-    question: How can four robot hands learn from the same human grasps?
-    method: SPIDER tracked hand and object motion in 441 right-hand demonstrations across 94 HRDexDB objects. The team then used physics simulation to find motions that work for Allegro, XHand, Inspire and Sharpa.
-    result: For seed 0, the team retained <strong>871 simulated trajectories</strong> across 80 HRDexDB objects. A single demonstration can yield trajectories for several robot hands.
-    size: [1696, 696]
-    alt: Simulated grasps of a grey pot, banana, brass pot and apple by four robot hands.
-    caption: Each sequence shows a robot hand approaching and lifting an object in simulation, following a real human demonstration.
-    authors: Pan et al.
-    paper: "SPIDER: Scalable Physics-Informed Dexterous Retargeting"
-    arxiv: 2511.09484v3
-    reference: Section 4.4 · Tables 3 and 7
-    figure: Fig. 10 · HRDexDB panel
-    page: 11
-    cc_by: true
-    project: https://jc-bao.github.io/spider-project/
-  - id: touchjepa
-    name: Touch-JEPA
-    topic: Touch estimation
-    summary: Detect when a robot fingertip touches an object using video alone.
-    heading: Estimating fingertip contact from video
-    affiliations: University of Minnesota · University of Pennsylvania
-    question: Can a model trained on human hands tell when a robot fingertip makes contact?
-    method: Touch-JEPA learned from human videos in HRDexDB and other datasets. The team tested the predictor on real Allegro and Inspire recordings without adapting it to either hand. HRDexDB’s fingertip sensors provided a reference for the predictions.
-    result: The self-supervised model achieved a <strong>contact F1 score of 0.608</strong> across 89 Allegro episodes covering 10,562 distinct robot frames.
-    size: [1432, 824]
-    alt: Five frames of an Allegro hand manipulating a blue object, with red overlays for sensor readings and two model predictions.
-    caption: The top row shows sensor measurements. The middle row shows Touch-JEPA predictions and the bottom row shows the HOPE baseline.
-    authors: Kweon et al.
-    paper: "Touch-JEPA: Tactile Representation Learning from Hand-Object Video with Limited Tactile Supervision"
-    arxiv: 2610.28519v1
-    reference: Tables 4, 5 and 8 · Appendix H.1
-    figure: Fig. 6
-    page: 9
+description: Explore how researchers use human and robot grasp data from HRDexDB for contact prediction, motion transfer, action learning and more.
 ---
+{% assign studies = site.data.research %}
 <div class="wrap research">
   <header id="studies">
     <a class="back" href="{{ '/' | relative_url }}#research">← Back to HRDexDB</a>
     <h1>{{ page.title }}</h1>
     <p>Explore how researchers use HRDexDB to study human and robot grasps.</p>
+    <div class="study-filters" role="group" aria-label="Filter by HRDexDB data used" hidden>
+      <button data-filter="All" aria-pressed="true">All studies <span>{{ studies | size }}</span></button>
+      {% assign types = "Human,Robot,Both" | split: "," %}
+      {% for type in types %}
+        <button data-filter="{{ type }}" aria-pressed="false">
+          {% if type == "Both" %}Human + robot{% else %}{{ type }} only{% endif %}
+          <span>{{ studies | where: "data", type | size }}</span>
+        </button>
+      {% endfor %}
+    </div>
     <nav class="study-grid" aria-label="Research studies">
-      {% for study in page.studies %}
-        <a class="study-card" href="#{{ study.id }}">
+      {% for study in studies %}
+        <a class="study-card" id="study-{{ study.id }}" href="#{{ study.id }}" data-type="{{ study.data }}">
           <span class="study-preview">
-            <img src="{{ '/static/image/research/' | append: study.id | append: '.jpg' | relative_url }}" alt="">
+            {% if study.figures %}
+              <img src="{{ '/static/image/research/' | append: study.figures.first.image | append: '.jpg' | relative_url }}" alt="">
+            {% elsif study.preview %}
+              <span class="study-example" role="img" aria-label="{{ study.preview.alt | escape }}">
+                {% for path in study.preview.images %}
+                  <img src="{{ '/static/' | append: path | relative_url }}" loading="lazy" alt="">
+                {% endfor %}
+              </span>
+            {% else %}
+              <span class="study-metric">
+                <span><b>{{ study.metric[0] }}</b>{{ study.metric[1] }}</span>
+                <span class="grasp-sample" style="background-position: {{ study.metric[2] }}"></span>
+              </span>
+            {% endif %}
           </span>
           <span class="label">{{ study.topic }}</span>
           <strong>{{ study.name }}</strong>
@@ -82,32 +47,58 @@ studies:
       {% endfor %}
     </nav>
   </header>
-  {% for study in page.studies %}
-    {% assign image = '/static/image/research/' | append: study.id | append: '.jpg' | relative_url %}
+  {% for study in studies %}
     {% capture source %}https://arxiv.org/pdf/{{ study.arxiv }}#page={{ study.page }}{% endcapture %}
     <article id="{{ study.id }}" tabindex="-1">
-      <a class="back" href="#studies">← All studies</a>
-      <span class="label">0{{ forloop.index }} / {{ study.topic }} · {{ study.name }}</span>
+      <a class="back" href="#study-{{ study.id }}">← Back to studies</a>
+      <span class="label">{{ study.topic }} · {{ study.name }}</span>
       <h1>{{ study.heading }}</h1>
-      <p class="credit">{{ study.affiliations }}</p>
-      <figure>
-        <a href="{{ image }}" class="enlarge" aria-label="Enlarge {{ study.name }} figure">
-          <img src="{{ image }}" width="{{ study.size[0] }}" height="{{ study.size[1] }}" alt="{{ study.alt }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
-        </a>
-        <figcaption>
-          <div>{{ study.caption }}</div>
-          <div>Image credit · {{ study.authors }} <a href="{{ source }}">{{ study.figure }}</a>{% if study.cc_by %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% endif %}</div>
-        </figcaption>
-      </figure>
-      <div class="findings">
-        <div><h2>{{ study.question }}</h2><p>{{ study.method }}</p></div>
-        <aside><span class="label">Result</span><p>{{ study.result }}</p></aside>
-      </div>
+      {% if study.affiliations %}<p class="credit">{{ study.affiliations }}</p>{% endif %}
+      {% unless study.question %}<p class="intro">{{ study.method }}</p>{% endunless %}
+      {% if study.figures.size > 1 %}<div class="figure-pair">{% endif %}
+      {% for panel in study.figures %}
+        {% assign image = '/static/image/research/' | append: panel.image | append: '.jpg' | relative_url %}
+        <figure>
+          <a href="{{ image }}" class="enlarge" aria-label="Enlarge {{ study.name }} {{ panel.figure }}">
+            <img src="{{ image }}" width="{{ panel.size[0] }}" height="{{ panel.size[1] }}" alt="{{ panel.alt | default: panel.caption | escape }}" loading="lazy">
+          </a>
+          <figcaption>
+            <div>{{ panel.caption }}</div>
+            <div>Image credit · {{ study.authors }} <a href="https://arxiv.org/pdf/{{ study.arxiv }}#page={{ panel.page | default: study.page }}">{{ panel.figure }}</a>{% if study.cc_by %} · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{% endif %}</div>
+          </figcaption>
+        </figure>
+      {% endfor %}
+      {% if study.figures.size > 1 %}</div>{% endif %}
+      {% if study.chart %}
+        <figure class="study-chart">
+          <h2>{{ study.chart.title }}</h2>
+          {% for row in study.chart.rows %}
+            <div class="chart-group">
+              <b>{{ row.label }}</b>
+              {% include study-bars.html chart=study.chart row=row %}
+            </div>
+          {% endfor %}
+          <figcaption>Scale 0–100% · Data from <a href="{{ source }}">{{ study.authors }}, {{ study.reference }}</a></figcaption>
+        </figure>
+      {% elsif study.facts %}
+        <ul class="study-facts">
+          {% for fact in study.facts %}<li>{{ fact }}</li>{% endfor %}
+        </ul>
+      {% elsif study.question %}
+        <div class="findings">
+          <div><h2>{{ study.question }}</h2><p>{{ study.method }}</p></div>
+          <aside><span class="label">Result</span><p>{{ study.result }}</p></aside>
+        </div>
+      {% endif %}
       <footer>
-        <p class="credit">{{ study.authors }} <cite>{{ study.paper }}</cite><br>{{ study.reference }}</p>
+        <p class="credit">{% unless study.openreview %}{{ study.authors }} {% endunless %}<cite>{{ study.paper }}</cite><br>{{ study.reference }}</p>
         <div class="links">
-          <a class="out" href="https://arxiv.org/abs/{{ study.arxiv }}">arXiv:{{ study.arxiv }}</a>
-          <a class="out" href="{{ source }}">View figure in paper</a>
+          {% if study.openreview %}
+            <a class="out" href="{{ study.openreview }}">Paper on OpenReview</a>
+          {% else %}
+            <a class="out" href="https://arxiv.org/abs/{{ study.arxiv }}">arXiv:{{ study.arxiv }}</a>
+            <a class="out" href="{{ source }}">{% if study.figures %}View figure in paper{% else %}View in paper{% endif %}</a>
+          {% endif %}
           {% if study.project %}<a class="out" href="{{ study.project }}">Project</a>{% endif %}
         </div>
       </footer>

@@ -31,7 +31,7 @@
   <footer class="wrap site-footer">
     <a class="brand" href="{{ home }}"><img src="{{ '/static/image/hrdexdb_logo.png' | relative_url }}" width="135" height="42" alt="HRDexDB home"></a>
     <span>Based on <a href="https://github.com/nerfies/nerfies.github.io">NeRFies</a> and <a href="https://github.com/shunzh/project_website">the Jekyll project template</a>.</span>
-    {% if page.studies %}
+    {% if page.url == '/research/' %}
       <a href="#studies">All studies ↑</a>
     {% else %}
       <a href="#top">Back to top ↑</a>
