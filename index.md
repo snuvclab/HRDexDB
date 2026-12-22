@@ -60,11 +60,11 @@ objects:
       <img class="wordmark" src="{{ '/static/image/hrdexdb_logo.png' | relative_url }}" alt="HRDexDB" width="1888" height="588">
       {{ page.title | remove_first: "HRDexDB: " }}
     </h1>
-    <ul class="authors" aria-label="Authors">
+    <div class="authors" role="list" aria-label="Authors">
       {% for author in page.authors %}
-        <li>{% if author.homepage %}<a href="{{ author.homepage }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}<sup>{{ author.affiliation | join: "," }}{% if author.equal_contributor %}*{% endif %}{% if author.corresponding_author %}†{% endif %}</sup></li>
+        <span role="listitem">{% if author.homepage %}<a href="{{ author.homepage }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}<sup>{{ author.affiliation | join: "," }}{% if author.equal_contributor %}*{% endif %}{% if author.corresponding_author %}†{% endif %}</sup></span>
       {% endfor %}
-    </ul>
+    </div>
     <div class="affiliations">
       {% for org in page.affiliations %}
         <a href="{{ org.url }}">

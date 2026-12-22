@@ -7,7 +7,7 @@
   <title>{{ page.title | escape }}</title>
   <link rel="icon" href="{{ '/static/image/hrdexdb_logo_square.png' | relative_url }}">
   <link rel="preload" as="font" type="font/woff2" href="{{ '/static/fonts/inter-latin-wght-normal.woff2' | relative_url }}" crossorigin>
-  <link rel="stylesheet" href="{{ '/static/css/index.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/static/css/index.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <script defer src="{{ '/static/js/index.js' | relative_url }}"></script>
 </head>
 <body id="top">
