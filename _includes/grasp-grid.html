@@ -1,0 +1,15 @@
+<div class="grasp-grid" role="group" aria-label="Grasp highlights">
+  {% assign lineup = 'allegro_v5:orange,human:banana,inspire_f1:blue_vase,inspire_dftp:frog_cup,human:cactus,allegro_v5:yellow_funnel,robotiq_2f85:lemon,human:circular_frying_pan,allegro_v5:bamboo_basket' | split: ',' %}
+  {% for tile in lineup %}
+  {% assign hand = tile | split: ':' | first %}
+  {% assign object = tile | split: ':' | last %}
+  {% assign pair = site.data.grasp_pairs | where: 'object', object | first %}
+  {% assign episode = pair.clips[hand].episode %}
+  <a class="grasp-tile" data-hand="{{ hand }}" data-object="{{ object }}" href="{{ '/gallery.html' | relative_url }}#object={{ object }}&amp;embodiment={{ hand }}&amp;episode={{ episode }}">
+    <img width="480" height="420" alt="{{ hand | replace: '_', ' ' }} · {{ pair.name }}" src="{{ '/static/grasps/' | relative_url }}{{ hand }}-{{ object }}-{{ episode }}.webp">
+    <span aria-hidden="true"></span>
+  </a>
+  {% endfor %}
+  <canvas hidden aria-hidden="true"></canvas>
+  <button type="button" class="playback" hidden aria-label="Pause grasp animation"></button>
+</div>

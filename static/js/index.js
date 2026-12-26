@@ -23,20 +23,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   });
 }
 
-const playback = document.querySelector('.playback');
-if (playback) {
-  const video = playback.previousElementSibling;
-  function updateButton() {
-    playback.setAttribute('aria-label', video.paused ? 'Play grasp animation' : 'Pause grasp animation');
-    playback.textContent = video.paused ? '▶' : 'Ⅱ';
-  }
-  playback.addEventListener('click', () => video.paused ? video.play() : video.pause());
-  video.addEventListener('play', updateButton);
-  video.addEventListener('pause', updateButton);
-  updateButton();
-  playback.hidden = false;
-}
-
 const copy = document.querySelector('.citation button');
 if (copy && navigator.clipboard) {
   copy.hidden = false;

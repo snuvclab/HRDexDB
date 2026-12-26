@@ -76,19 +76,16 @@ objects:
     <p class="author-note"><span><b>*</b> Equal contribution</span><span><b>†</b> Corresponding author</span></p>
     <div class="actions">
       <a href="{{ page.data }}"><img src="{{ '/static/image/huggingface.svg' | relative_url }}" width="26" height="24" alt="">Get dataset</a>
-      <a href="{{ page.dataset_visualizer | relative_url }}">Explore gallery <span aria-hidden="true">↗</span></a>
+      <a class="gallery-cta" href="{{ page.dataset_visualizer | relative_url }}">Explore gallery <span aria-hidden="true">↗</span></a>
       <a href="{{ page.arxiv }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>Paper (arXiv)</a>
       <a href="{{ page.code }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3 10 21"/></svg>Code</a>
     </div>
   </div>
-  <div class="grasp-grid">
-    <video width="1440" height="1440" src="static/videos/grasp_grid.mp4" poster="static/videos/grasp_grid.webp" muted loop playsinline autoplay aria-label="Nine grasps by human, Allegro, Inspire and Robotiq hands"></video>
-    <button class="playback" hidden aria-label="Pause grasp animation"></button>
-  </div>
+  {% include grasp-grid.html %}
 </section>
 
 <div class="band">
-  <dl class="wrap stats">
+  <dl class="wrap stats" aria-label="Dataset overview">
     <div><dt>Grasp trials</dt><dd>3.2K</dd></div>
     <div><dt>Everyday objects</dt><dd>100</dd></div>
     <div><dt>Hand embodiments</dt><dd>5</dd></div>
@@ -96,8 +93,10 @@ objects:
   </dl>
 </div>
 
-<div class="wrap">
-  <a id="research" class="research-link" href="{{ '/research/' | relative_url }}">
+{% include showroom.html %}
+
+<div class="band">
+  <a id="research" class="wrap research-link" href="{{ '/research/' | relative_url }}">
     <div>
       <img class="research-icon" src="{{ '/static/image/research-icon.svg' | relative_url }}" width="88" height="88" alt="">
       <h2>HRDexDB in research</h2>
@@ -105,6 +104,9 @@ objects:
     </div>
     <span>Explore research uses <b aria-hidden="true">→</b></span>
   </a>
+</div>
+
+<div class="wrap">
   <section id="abstract" class="section">
     <div class="split">
       <div>
@@ -138,7 +140,7 @@ objects:
 <section id="dataset" class="wrap section">
   <div class="section-head">
     <div><span class="label">03 / Dataset</span><h2>Human and robot grasps</h2></div>
-    <a class="out" href="{{ '/gallery.html' | relative_url }}">Browse sequences</a>
+    <a class="browse-grasps" href="{{ '/gallery.html' | relative_url }}">Browse all sequences <span aria-hidden="true">↗</span></a>
   </div>
   <p class="intro">Compare a human hand with four robotic hands on the same everyday objects. Each trial includes synchronized camera views, 3D geometry and a grasp success label.</p>
   <div class="examples">

@@ -1,0 +1,51 @@
+<section id="sequences" aria-labelledby="viewer-heading">
+  <div class="wrap">
+    <div class="stage-head">
+      <h2 id="viewer-heading">Explore grasps in 3D</h2>
+      <span class="drag-hint" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 15c4-1 6-2 6-4 0-2.5-4.5-4.5-10-4.5S2 8.5 2 11s4.5 4.5 10 4.5m-3-3 3 3-3 3"/></svg>
+        Drag to rotate
+      </span>
+      <button class="shuffle" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.4m4-5.3C15.5 7.2 17 6 19 6h2m-3-3 3 3-3 3"/></svg>
+        Shuffle
+      </button>
+      <a class="browse-grasps gallery-cta" href="{{ '/gallery.html' | relative_url }}">Browse all sequences <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="stages">
+      {% assign hands = 'Human,Allegro V5,Inspire F1,Inspire DFTP,Robotiq 2F‑85' | split: ',' %}
+      {% assign ids = 'human,allegro_v5,inspire_f1,inspire_dftp,robotiq_2f85' | split: ',' %}
+      {% assign sample = site.data.grasp_pairs.first %}
+      {% for hand in hands %}
+      {% assign id = ids[forloop.index0] %}
+      {% assign clip = sample.clips[id] %}
+      {% capture link %}{{ '/gallery.html' | relative_url }}#object={{ sample.object }}&amp;embodiment={{ id }}&amp;episode={{ clip.episode }}{% endcapture %}
+      <article class="stage" data-hand="{{ id }}" aria-label="{{ hand }}">
+        <a class="open-sequence" href="{{ link }}">
+          <strong>{{ hand }}</strong>
+          <span aria-hidden="true">↗</span>
+          <small>{{ sample.name }}</small>
+        </a>
+        <a class="orbit" draggable="false" href="{{ link }}" aria-label="Explore {{ hand }} sequences">
+          <img draggable="false" width="480" height="420" src="{{ '/static/grasps/' | relative_url }}{{ id }}-{{ sample.object }}-{{ clip.episode }}.webp" alt="">
+          <canvas width="480" height="420" hidden></canvas>
+        </a>
+        <div class="timeline" hidden>
+          <button type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <input type="range" min="0" step="0.01" aria-label="Playback position">
+          <button type="button" class="reset-view" title="Reset view" aria-label="Reset view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <script type="application/json" id="grasp-pairs">{{ site.data.grasp_pairs | jsonify }}</script>
+</section>
+<script type="importmap">
+  {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="{{ '/static/js/showroom.js' | relative_url }}"></script>
