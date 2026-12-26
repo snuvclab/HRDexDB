@@ -176,6 +176,31 @@
     caption: Fig. 3, first two sequences. Compare real Robotiq and Inspire videos at the top with RobotZero predictions
       at the bottom.
 
+- id: dexretargetbench
+  name: DexRetargetBench
+  data: Human
+  topic: Retargeting benchmark
+  summary: Can a robot hand move an object the way a person did?
+  heading: Can a robot trace the same path as a person lifting a cup?
+  method: In one HRDexDB demonstration, a person lifts a white pen cup. DexRetargetBench scores how closely
+    a simulated robot hand reproduces the cup’s position and orientation over time. For Set 3, the team
+    matched clips selected by Dexify to the original HRDexDB hand and object trajectories. They held out
+    entire objects to test how well methods transfer to unfamiliar shapes.
+  authors: DexRetargetBench team
+  version: Set 3 v0.1
+  reference: Set 3 v0.1 · HRDexDB tasks and train/test split
+  documentation: https://github.com/DexRetargetBench/h2r-bench/blob/78a2a2d6748937b4bee966c7b93cb616b004a0ea/docs/suites/set3.md
+  demo: https://dexretargetbench.github.io/#task/set3-v0.1/hrdexdb/hrh_hrdex_white_pen_cup_4?view=3d
+  project: https://dexretargetbench.github.io/
+  preview:
+    alt: DexRetargetBench rendering of a human hand lifting a white pen cup in HRDexDB.
+    images:
+    - image/research/dexretargetbench.jpg
+  facts:
+  - 192 HRDexDB tasks
+  - 161 training tasks
+  - 31 test tasks
+
 - id: touchjepa
   name: Touch-JEPA
   topic: Touch estimation

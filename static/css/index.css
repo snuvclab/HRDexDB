@@ -226,6 +226,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; letter-s
   mix-blend-mode: multiply;
 }
 [href="#card"] .study-example img { width: 335%; transform: translate(-1.7%, -25%); }
+[href="#dexretargetbench"] .study-example img { width: 100%; mix-blend-mode: multiply; }
 .study-card .label { margin-bottom: .3rem; font-size: .77rem; }
 .study-card strong { font-size: clamp(1.6rem, 2.3vw, 2rem); letter-spacing: -.045em; line-height: 1.2; }
 .study-summary { margin-block: .65rem 1.4rem; font-size: 1rem; line-height: 1.5; color: var(--text); }
@@ -331,6 +332,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .objects span { font-size: 1rem; }
   .stats dt { font-size: .93rem; }
   .research figcaption { flex-direction: column; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  [href="#dexretargetbench"] strong { font-size: 2.7vw; }
 }
 @media (max-width: 940px) {
   .figure-pair { display: block; }

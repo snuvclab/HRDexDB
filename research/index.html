@@ -42,7 +42,7 @@ description: Explore how researchers use human and robot grasp data from HRDexDB
           <span class="label">{{ study.topic }}</span>
           <strong>{{ study.name }}</strong>
           <span class="study-summary">{{ study.summary }}</span>
-          <span class="study-meta">{{ study.authors }} <span>View study <span aria-hidden="true">→</span></span></span>
+          <span class="study-meta">{{ study.version | default: study.authors }} <span>View study <span aria-hidden="true">→</span></span></span>
         </a>
       {% endfor %}
     </nav>
@@ -91,11 +91,14 @@ description: Explore how researchers use human and robot grasp data from HRDexDB
         </div>
       {% endif %}
       <footer>
-        <p class="credit">{% unless study.openreview %}{{ study.authors }} {% endunless %}<cite>{{ study.paper }}</cite><br>{{ study.reference }}</p>
+        <p class="credit">{% unless study.openreview %}{{ study.authors }} {% endunless %}{% if study.paper %}<cite>{{ study.paper }}</cite>{% endif %}<br>{{ study.reference }}</p>
         <div class="links">
+          {% if study.demo %}<a class="out" href="{{ study.demo }}">Explore the 3D task</a>{% endif %}
           {% if study.openreview %}
             <a class="out" href="{{ study.openreview }}">Paper on OpenReview</a>
-          {% else %}
+          {% elsif study.documentation %}
+            <a class="out" href="{{ study.documentation }}">Benchmark details</a>
+          {% elsif study.arxiv %}
             <a class="out" href="https://arxiv.org/abs/{{ study.arxiv }}">arXiv:{{ study.arxiv }}</a>
             <a class="out" href="{{ source }}">{% if study.figures %}View figure in paper{% else %}View in paper{% endif %}</a>
           {% endif %}
